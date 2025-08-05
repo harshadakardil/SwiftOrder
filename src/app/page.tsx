@@ -12,6 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { useToast } from '@/hooks/use-toast';
 import { mockOrders, mockSalesData } from '@/lib/data';
+import { formatDate } from '@/lib/utils';
 import type { Order } from '@/lib/types';
 
 const chartConfig = {
@@ -107,7 +108,7 @@ export default function Dashboard() {
                   </TableCell>
                   <TableCell className="hidden md:table-cell font-mono text-xs">{order.orderId}</TableCell>
                   <TableCell className="hidden md:table-cell">
-                    {new Date(order.orderDate).toLocaleDateString()}
+                    {formatDate(order.orderDate)}
                   </TableCell>
                   <TableCell className="text-right">${order.orderAmount.toFixed(2)}</TableCell>
                   <TableCell className="text-right">

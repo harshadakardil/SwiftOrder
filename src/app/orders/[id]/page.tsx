@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { mockOrders } from '@/lib/data';
+import { formatDate } from '@/lib/utils';
 
 export default function OrderDetailPage({ params }: { params: { id: string } }) {
   const order = mockOrders.find((o) => o.orderId === params.id);
@@ -12,6 +13,11 @@ export default function OrderDetailPage({ params }: { params: { id: string } }) 
   if (!order) {
     notFound();
   }
+
+  const orderDate = new Date(order.orderDate);
+  const formattedDate = formatDate(orderDate);
+  const formattedDateTime = orderDate.toLocaleString();
+
 
   return (
     <div className="mx-auto grid max-w-4xl gap-4">
@@ -33,7 +39,7 @@ export default function OrderDetailPage({ params }: { params: { id: string } }) 
               Order ID: <span className="font-mono text-base">{order.orderId}</span>
             </CardTitle>
             <CardDescription>
-              Date: {new Date(order.orderDate).toLocaleString()}
+              Date: {formattedDateTime}
             </CardDescription>
           </div>
           <div className="ml-auto flex items-center gap-2">
@@ -70,7 +76,7 @@ export default function OrderDetailPage({ params }: { params: { id: string } }) 
         </CardContent>
         <CardFooter className="flex flex-row items-center border-t bg-muted/50 px-6 py-3">
             <div className="text-xs text-muted-foreground">
-                Last updated on <time dateTime={order.orderDate}>{new Date(order.orderDate).toLocaleDateString()}</time>
+                Last updated on <time dateTime={order.orderDate}>{formattedDate}</time>
             </div>
         </CardFooter>
       </Card>
