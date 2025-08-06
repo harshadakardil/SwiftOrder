@@ -18,7 +18,7 @@ import type { Order } from '@/lib/types';
 const chartConfig = {
   sales: {
     label: "Sales",
-    color: "hsl(var(--accent))",
+    color: "hsl(var(--primary))",
   },
 };
 
@@ -80,7 +80,7 @@ export default function Dashboard() {
               Manage your orders and view their details.
             </CardDescription>
           </div>
-          <Button asChild size="sm" className="ml-auto gap-1 bg-accent hover:bg-accent/90">
+          <Button asChild size="sm" className="ml-auto gap-1">
             <Link href="/create">
               <PlusCircle className="h-4 w-4" />
               Create Order
